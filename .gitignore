@@ -1,0 +1,4 @@
+.DS_Store
+*.har
+infra/certs/
+.claude/settings.local.json

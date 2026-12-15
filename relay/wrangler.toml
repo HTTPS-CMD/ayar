@@ -1,0 +1,6 @@
+name = "ayar-price-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Set the shared secret (same value as RELAY_SECRET in backend/.env):
+#   npx wrangler secret put RELAY_SECRET

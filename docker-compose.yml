@@ -1,0 +1,71 @@
+# Ayar on one server in Iran. Not yet run with Docker; see README "Deployment".
+name: ayar
+
+x-laravel: &laravel
+  build: ./backend
+  env_file: ./backend/.env
+  restart: unless-stopped
+  depends_on: [postgres, redis]
+  volumes:
+    - backend-storage:/var/www/html/storage
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./infra/nginx/ayar.conf:/etc/nginx/conf.d/default.conf:ro
+      - backend-public:/var/www/html/public:ro
+      - ./infra/certs:/etc/nginx/certs:ro
+    depends_on: [web, php, reverb]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: https://ayarshemsh.ir/api/v1
+        NEXT_PUBLIC_REVERB_HOST: ayarshemsh.ir
+        NEXT_PUBLIC_REVERB_APP_KEY: ${REVERB_APP_KEY}
+    environment:
+      API_URL: http://nginx/api/v1
+    restart: unless-stopped
+
+  php:
+    <<: *laravel
+    volumes:
+      - backend-storage:/var/www/html/storage
+      - backend-public:/var/www/html/public
+
+  reverb:
+    <<: *laravel
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+
+  horizon:
+    <<: *laravel
+    command: php artisan horizon
+
+  scheduler:
+    <<: *laravel
+    command: php artisan schedule:work
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ayar
+      POSTGRES_USER: ayar
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [redisdata:/data]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  backend-storage:
+  backend-public:
