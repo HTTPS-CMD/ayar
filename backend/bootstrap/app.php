@@ -16,5 +16,5 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(fn (\App\Shop\PriceMovedException $e) => response()->json(['message' => $e->getMessage(), 'code' => 'price_moved'], 409));
     })->create();

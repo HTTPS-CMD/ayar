@@ -25,7 +25,7 @@ class AuditLogResource extends Resource
 
     protected static ?int $navigationSort = 9;
 
-    private const SUBJECTS = ['PriceOverride' => 'قیمت دستی', 'PricingSetting' => 'ضریب', 'PriceSource' => 'منبع قیمت'];
+    private const SUBJECTS = ['PriceOverride' => 'قیمت دستی', 'PricingSetting' => 'ضریب', 'PriceSource' => 'منبع قیمت', 'Product' => 'محصول', 'Brand' => 'برند', 'Order' => 'سفارش'];
 
     private const ACTIONS = ['created' => 'ایجاد', 'updated' => 'ویرایش', 'deleted' => 'حذف'];
 

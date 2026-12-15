@@ -1,7 +1,8 @@
 # Ayar (ayarshemsh.ir)
 
-Live gold and silver prices, and later the shop, for Zar Sim Ayar Damavand.
+Live gold and silver prices and an online shop for gold and silver bars, for Zar Sim Ayar Damavand.
 Phase 1 covers price collection, the pricing engine, the home, prices and chart pages, the calculator, and the price admin.
+Phase 2 adds the shop: products priced live, SMS sign-in, a price-locked checkout, online payment, invoices and the shop admin.
 
 | Folder | What it is |
 |---|---|
@@ -78,6 +79,7 @@ Set `NEXT_PUBLIC_REVERB_APP_KEY` in `frontend/.env.local` to `REVERB_APP_KEY` fr
 | `php artisan prices:backfill [--from=2023-11-28] [--overwrite]` | Daily candles from PriceDB history, run through today's coefficients |
 | `php artisan prices:prune --days=90` | Delete old ticks (candles stay) |
 | `php artisan db:backup --keep=14` | `pg_dump` to `storage/app/backups`, runs daily at 04:00 |
+| `php artisan orders:expire` | Cancel orders unpaid after `order.pending_minutes` and return their stock (runs every 5 minutes) |
 | `./vendor/bin/pest` | Backend tests (use the `ayar_test` database) |
 
 ## API (v1)
@@ -87,7 +89,25 @@ Set `NEXT_PUBLIC_REVERB_APP_KEY` in `frontend/.env.local` to `REVERB_APP_KEY` fr
 - `GET /api/v1/candles/{slug}?interval=1d|1h&range=1w|1m|3m|6m|1y|all`
 - `GET /api/v1/calculator?slug=silver-999-9&grams=100`
 
-Rate limit: 120 requests per minute per IP.
+Shop:
+
+- `GET /api/v1/products?metal=&make=&min_weight=&max_weight=&sort=price|-price|weight|-weight&ids=`, `GET /api/v1/products/{slug}` (with the price breakdown), `GET /api/v1/brands`
+- `POST /api/v1/auth/otp {mobile}`, `POST /api/v1/auth/verify {mobile, code}` → Sanctum token (30 days)
+- With the token: `GET|PUT /api/v1/me`, `POST /api/v1/checkout/lock`, `POST /api/v1/checkout/orders`, `GET /api/v1/orders`, `GET /api/v1/orders/{code}`, `GET /api/v1/orders/{code}/invoice` (PDF)
+- `GET|POST /api/v1/payments/callback`: the gateway returns the customer here
+
+Rate limits: 120 requests per minute per IP for the public API, 10 per minute per IP for sign-in, one SMS code per number per minute and ten per IP per hour, five wrong codes void a code.
+
+## The shop
+
+- **Price of a bar** = round(weight × per-gram rate of the same metal and purity × (1 + making charge) + fixed fee), rounded to `round.product`. Silver uses the silver price of its purity; gold 995 and up uses gold 24, gold 750 uses gold 18. Prices are never stored on the product; they follow the live rate.
+- **Price lock**: at checkout the cart is priced and held for `lock.ttl_seconds` (5 minutes). If the base rate moves more than `lock.max_move` (2%) before the customer pays, they are shown the new price.
+- **Stock** is reserved when the order is created and returned if the payment fails or the order is left unpaid.
+- **Payment** goes through shetabit/payment (`PAYMENT_GATEWAY=zibal` or `zarinpal`). An order is paid only after the server verifies the payment with the gateway. If the gateway's answer is unclear (timeout, odd response), the order is held with the payment "under review" and is not cancelled; an admin can re-check it from the order page.
+- **Each order line keeps for ever** the unit price, the per-gram rate and the reference rate (silver 999.9 or gold 24) at the time of purchase.
+- **SMS** (`SMS_DRIVER=log|kavenegar|melipayamak`): sign-in code, order paid (to the customer), new order (to `SMS_ADMIN_MOBILES`). Locally the codes are written to `storage/logs/laravel.log`. The templates (`otp`, `order_paid`, `admin_new_order`) must be approved in the SMS provider's panel first.
+- **Invoice**: PDF made with mPDF and Vazirmatn, available to the customer once the order is paid.
+- The 8 products seeded by `ShopSeeder` are samples from the mockup, marked "نمونه". Replace them with the real catalogue in the admin.
 
 ## Admin (`/admin`)
 
@@ -98,6 +118,8 @@ Rate limit: 120 requests per minute per IP.
 - **Change log**: who changed which price, coefficient or source, with before and after
 
 Saving a manual price or a coefficient recomputes and broadcasts at once.
+
+Shop: **Orders** (status, buyer, items with the rates at purchase, invoice, re-check of a payment under review), **Products** (weight, purity, making charge, fixed fee, stock, photos, live price column), **Brands**, **Users**. Shop settings (lock time, allowed market move, payment window) are under coefficients, group "فروشگاه".
 
 ## Deployment
 

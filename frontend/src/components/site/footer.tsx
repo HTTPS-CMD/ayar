@@ -14,7 +14,7 @@ export function Footer() {
           </div>
           <FooterCol title="قیمت‌ها" links={[["/prices", "قیمت نقره ایران"], ["/prices#gold", "قیمت طلا"], ["/prices#global", "نقرهٔ جهانی و حواله"], ["/chart", "نمودار قیمت"]]} />
           <FooterCol title="ابزارها" links={[["/#calculator", "ماشین‌حساب ارزش"], ["/chart?slug=gold-18", "نمودار طلای ۱۸"], ["/chart?slug=xag-usd", "نمودار اونس نقره"]]} />
-          <FooterCol title="عیار" links={[["/#services", "خدمات ریفاینری"], ["/#sell", "فروش به ما"], ["/#contact", "تماس و آدرس"]]} />
+          <FooterCol title="عیار" links={[["/shop", "فروشگاه شمش"], ["/#services", "خدمات ریفاینری"], ["/#sell", "فروش به ما"], ["/#contact", "تماس و آدرس"]]} />
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-[#2E2A24] pt-[18px] text-[12.5px]">
           <span>© ۱۴۰۵ زر سیم عیار دماوند — ayarshemsh.ir</span>

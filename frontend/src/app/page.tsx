@@ -9,11 +9,13 @@ import { SectionHead } from "@/components/site/section-head"
 import { Services } from "@/components/site/services"
 import { SellBand } from "@/components/site/sell-band"
 import { Contact } from "@/components/site/contact"
+import { HomeShop } from "@/components/shop/home-shop"
+import { shop } from "@/lib/shop"
 
 export const revalidate = 10
 
 export default async function Home() {
-  const prices = await getInitialPrices()
+  const [prices, products] = await Promise.all([getInitialPrices(), shop.products({ limit: 4 }, { next: { revalidate: 10 } }).catch(() => null)])
 
   return (
     <>
@@ -57,6 +59,13 @@ export default async function Home() {
             <HomeChart />
             <Calculator />
           </div>
+        </div>
+      </section>
+
+      <section id="shop" aria-labelledby="shop-title" className="scroll-mt-24 pt-[72px]">
+        <div className="wrap">
+          <SectionHead id="shop-title" kicker="فروشگاه" title="شمش طلا و نقره" sub="قیمت هر شمش لحظه‌به‌لحظه = وزن × نرخ روز × (۱ + اجرت ساخت)" link={{ href: "/shop", label: "همهٔ محصولات" }} />
+          <HomeShop initial={products} />
         </div>
       </section>
 

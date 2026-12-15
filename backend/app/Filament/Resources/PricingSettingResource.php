@@ -29,7 +29,7 @@ class PricingSettingResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    public const GROUPS = ['silver' => 'نقره', 'gold' => 'طلا', 'spread' => 'اسپرد خرید', 'rounding' => 'گرد کردن', 'sources' => 'منابع'];
+    public const GROUPS = ['silver' => 'نقره', 'gold' => 'طلا', 'spread' => 'اسپرد خرید', 'rounding' => 'گرد کردن', 'sources' => 'منابع', 'shop' => 'فروشگاه'];
 
     public static function form(Schema $schema): Schema
     {

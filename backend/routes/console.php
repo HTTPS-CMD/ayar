@@ -8,3 +8,4 @@ Schedule::command('prices:refresh')->everyFifteenSeconds()->withoutOverlapping(2
 Schedule::command('prices:prune')->dailyAt('03:30');
 Schedule::command('db:backup')->dailyAt('04:00');
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+Schedule::command('orders:expire')->everyFiveMinutes();

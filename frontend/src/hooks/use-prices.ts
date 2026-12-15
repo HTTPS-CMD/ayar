@@ -51,6 +51,9 @@ export function useLiveConnection(): boolean {
           }
           return { ...old, updated_at: e.updated_at, quotes }
         })
+        // Shop prices are built from these rates on the server.
+        queryClient.invalidateQueries({ queryKey: ["products"] })
+        queryClient.invalidateQueries({ queryKey: ["product"] })
       })
     }
 

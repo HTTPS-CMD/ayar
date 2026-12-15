@@ -52,7 +52,7 @@ export function PricesTable({ initial }: { initial: Prices | null }) {
                         <Change pct={q.change_pct} />
                         {q.change !== null && <span className="num mr-2 text-xs text-mute">{formatSigned(q.change, q.decimals)}</span>}
                       </td>
-                      <td className="num px-3 py-3.5 text-sub">{q.bubble_pct !== null ? formatPct(q.bubble_pct) : "—"}</td>
+                      <td className="px-3 py-3.5 text-sub"><span className="num">{q.bubble_pct !== null ? formatPct(q.bubble_pct) : "—"}</span></td>
                       <td className="px-3 py-3.5"><Sparkline points={q.spark ?? []} up={(q.change_pct ?? 0) >= 0} /></td>
                       <td className="px-5 py-3.5 text-xs text-mute"><UpdatedAgo at={q.at} stale={q.stale} /></td>
                     </tr>

@@ -6,13 +6,14 @@ import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { Logo } from "./logo"
 import { cn } from "@/lib/utils"
+import { HeaderActions } from "@/components/shop/header-actions"
 
 export const NAV = [
   { href: "/", label: "خانه" },
   { href: "/prices", label: "قیمت لحظه‌ای" },
+  { href: "/shop", label: "فروشگاه" },
   { href: "/chart", label: "نمودار" },
   { href: "/#calculator", label: "ماشین‌حساب" },
-  { href: "/#services", label: "خدمات" },
   { href: "/#sell", label: "فروش به ما" },
   { href: "/#contact", label: "تماس" },
 ]
@@ -29,7 +30,7 @@ export function Header() {
         <Logo />
         <nav aria-label="منوی اصلی" className="hidden items-center gap-6 whitespace-nowrap text-[15px] text-[#CFC7B8] xl:flex 2xl:gap-8">
           {NAV.map((n) => {
-            const on = n.href === path
+            const on = n.href === path || (n.href !== "/" && !n.href.includes("#") && path.startsWith(n.href + "/"))
             return (
               <Link
                 key={n.href}
@@ -46,9 +47,10 @@ export function Header() {
           <a href={`tel:${PHONE.tel}`} className="hidden h-[46px] items-center whitespace-nowrap rounded-xl border border-edge px-5 text-sm font-bold text-[#EDE6D8] transition hover:border-gold hover:text-gold-light md:inline-flex">
             {PHONE.display}
           </a>
-          <Link href="/prices" className="inline-flex h-[42px] items-center whitespace-nowrap rounded-xl bg-gold px-4 text-sm font-bold text-ink transition hover:bg-gold-light sm:h-[46px] sm:px-5">
+          <Link href="/prices" className="hidden h-[46px] items-center whitespace-nowrap rounded-xl bg-gold px-5 text-sm font-bold text-ink transition hover:bg-gold-light sm:inline-flex">
             قیمت‌های امروز
           </Link>
+          <HeaderActions />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}

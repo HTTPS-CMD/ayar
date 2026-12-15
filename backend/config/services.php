@@ -42,4 +42,26 @@ return [
         'goldapi_key' => env('GOLDAPI_KEY'),
     ],
 
+    // SMS: log (local), kavenegar or melipayamak. Template ids come from the provider's panel.
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+        'admin_mobiles' => env('SMS_ADMIN_MOBILES', ''),
+        'kavenegar' => [
+            'key' => env('KAVENEGAR_KEY'),
+            'templates' => [
+                'otp' => env('KAVENEGAR_TPL_OTP', 'ayar-otp'),
+                'order_paid' => env('KAVENEGAR_TPL_ORDER_PAID', 'ayar-order-paid'),
+                'admin_new_order' => env('KAVENEGAR_TPL_ADMIN_ORDER', 'ayar-admin-order'),
+            ],
+        ],
+        'melipayamak' => [
+            'key' => env('MELIPAYAMAK_KEY'),
+            'templates' => [
+                'otp' => env('MELIPAYAMAK_BODY_OTP'),
+                'order_paid' => env('MELIPAYAMAK_BODY_ORDER_PAID'),
+                'admin_new_order' => env('MELIPAYAMAK_BODY_ADMIN_ORDER'),
+            ],
+        ],
+    ],
+
 ];
