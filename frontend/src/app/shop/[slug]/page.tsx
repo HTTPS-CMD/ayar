@@ -6,6 +6,12 @@ import { JsonLd, abs, breadcrumbs } from "@/components/site/json-ld"
 
 export const revalidate = 10
 
+// Static export: one page per product, read from the API at build time.
+export async function generateStaticParams() {
+  const products = await shop.products({}).catch(() => [])
+  return products.map((p) => ({ slug: p.slug }))
+}
+
 async function load(slug: string) {
   try {
     return await shop.product(slug, { next: { revalidate: 10 } })

@@ -8,8 +8,13 @@ import { cn } from "@/lib/utils"
 
 export const revalidate = 60
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string; page?: string }> }): Promise<Metadata> {
-  const { category, page } = await searchParams
+// Static export (GitHub Pages) has no request, so the page can't read query strings.
+// It shows the newest posts without the category filter or pagination.
+const STATIC = process.env.STATIC_EXPORT === "1"
+type Query = { category?: string; page?: string }
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }): Promise<Metadata> {
+  const { category, page }: Query = STATIC ? {} : await searchParams
   return {
     title: "مجلهٔ عیار: آموزش و تحلیل بازار طلا و نقره",
     description: "راهنمای خرید شمش، عیار نقره و طلا، روش قیمت‌گذاری و تحلیل بازار طلا و نقره از تحریریهٔ عیار.",
@@ -18,8 +23,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   }
 }
 
-export default async function MagPage({ searchParams }: { searchParams: Promise<{ category?: string; page?: string }> }) {
-  const { category, page } = await searchParams
+export default async function MagPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const { category, page }: Query = STATIC ? {} : await searchParams
   const data = await growth.posts({ category, page: Number(page) || 1 }, { next: { revalidate: 60 } }).catch(() => null)
   const href = (c?: string, p?: number) => {
     const q = new URLSearchParams()
@@ -37,7 +42,7 @@ export default async function MagPage({ searchParams }: { searchParams: Promise<
         <p className="mt-8 rounded-xl border border-line bg-card p-8 text-center text-sub">مجله در دسترس نیست. چند لحظهٔ دیگر دوباره امتحان کنید.</p>
       ) : (
         <>
-          {data.categories.length > 0 && (
+          {!STATIC && data.categories.length > 0 && (
             <nav aria-label="دسته‌ها" className="mb-6 mt-5 flex flex-wrap gap-2">
               {[{ slug: "", name: "همه" }, ...data.categories].map((c) => {
                 const on = (category ?? "") === c.slug
@@ -55,7 +60,7 @@ export default async function MagPage({ searchParams }: { searchParams: Promise<
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{data.posts.map((p) => <PostCard key={p.slug} p={p} />)}</div>
           )}
-          {data.last_page > 1 && (
+          {!STATIC && data.last_page > 1 && (
             <nav aria-label="صفحه‌ها" className="mt-8 flex justify-center gap-2">
               {Array.from({ length: data.last_page }, (_, i) => i + 1).map((n) => (
                 <Link key={n} href={href(category, n)} aria-current={n === data.page ? "page" : undefined}

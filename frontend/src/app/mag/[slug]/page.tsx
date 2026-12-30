@@ -11,6 +11,12 @@ import { JsonLd, SITE, abs, breadcrumbs } from "@/components/site/json-ld"
 
 export const revalidate = 60
 
+// Static export: one page per published post, read from the API at build time.
+export async function generateStaticParams() {
+  const posts = await growth.sitemapPosts().catch(() => [])
+  return posts.map((p) => ({ slug: p.slug }))
+}
+
 async function load(slug: string) {
   try {
     return await growth.post(slug, { next: { revalidate: 60 } })

@@ -4,6 +4,7 @@ import { CHARTABLE } from "@/lib/chartable"
 import { shop } from "@/lib/shop"
 import { growth } from "@/lib/growth"
 
+export const dynamic = "force-static"
 export const revalidate = 3600
 
 /** Public pages, every product and every published article. */
