@@ -2,7 +2,6 @@
 
 namespace App\Pricing;
 
-use App\Pricing\Adapters;
 use App\Pricing\Adapters\PriceAdapter;
 use InvalidArgumentException;
 
@@ -15,6 +14,7 @@ class SourceRegistry
         Adapters\PriceDbAdapter::KEY => Adapters\PriceDbAdapter::class,
         Adapters\MetalpriceApiAdapter::KEY => Adapters\MetalpriceApiAdapter::class,
         Adapters\GoldApiIoAdapter::KEY => Adapters\GoldApiIoAdapter::class,
+        Adapters\NerkhAdapter::KEY => Adapters\NerkhAdapter::class,
     ];
 
     public function make(string $key): PriceAdapter

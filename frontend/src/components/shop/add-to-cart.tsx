@@ -21,7 +21,7 @@ export function AddToCart({ p, quantity = 1, full = false }: { p: Pick<Product, 
 
   if (full) {
     return (
-      <button type="button" onClick={onClick} disabled={disabled} className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-xl bg-ink px-6 text-[15px] font-bold text-gold-light transition hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-50">
+      <button type="button" onClick={onClick} disabled={disabled} className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-lg bg-gold px-6 text-[15px] font-medium text-on-gold transition hover:bg-gold-light active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50">
         {done ? <Check className="size-5" /> : <ShoppingBag className="size-5" />}
         {!p.in_stock ? "ناموجود" : done ? "به سبد اضافه شد" : "افزودن به سبد خرید"}
       </button>
@@ -34,7 +34,7 @@ export function AddToCart({ p, quantity = 1, full = false }: { p: Pick<Product, 
       onClick={onClick}
       disabled={disabled}
       aria-label={`افزودن ${p.name} به سبد`}
-      className={cn("grid size-9 shrink-0 place-items-center rounded-[10px] sm:size-10 sm:rounded-[11px] bg-ink text-gold-light transition hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40", done && "bg-up text-white hover:bg-up")}
+      className={cn("grid size-9 shrink-0 place-items-center rounded-lg sm:size-10 sm:rounded-lg bg-gold text-on-gold transition hover:bg-gold-light active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40", done && "bg-up text-white hover:bg-up")}
     >
       {done ? <Check className="size-5" /> : <Plus className="size-5" />}
     </button>

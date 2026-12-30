@@ -12,4 +12,4 @@ export function Field({ label, error, hint, className, children, id }: { label: 
 }
 
 export const inputClass = (invalid?: boolean) =>
-  cn("h-12 w-full rounded-xl border bg-card px-3.5 text-[15px] outline-none transition placeholder:text-mute focus:border-gold focus:ring-2 focus:ring-gold/25", invalid ? "border-down" : "border-line")
+  cn("h-12 w-full rounded-lg border bg-card px-3.5 text-base outline-none transition-[border-color,box-shadow] placeholder:text-mute focus:border-gold focus:ring-2 focus:ring-gold/25", invalid ? "border-down" : "border-line")

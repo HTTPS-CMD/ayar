@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\PricingSettingResource\Pages;
 use App\Models\PricingSetting;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
@@ -25,9 +26,9 @@ class PricingSettingResource extends Resource
 
     protected static ?string $pluralModelLabel = 'ضریب‌ها و فرمول';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'قیمت';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_PRICING;
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     public const GROUPS = ['silver' => 'نقره', 'gold' => 'طلا', 'spread' => 'اسپرد خرید', 'rounding' => 'گرد کردن', 'sources' => 'منابع', 'shop' => 'فروشگاه'];
 

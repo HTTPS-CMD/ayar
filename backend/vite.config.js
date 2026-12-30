@@ -5,7 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            // Only the admin theme is built here: the public site is the Next.js app, and the stock
+            // app.js (Laravel Echo) is not used by any page.
+            input: ['resources/css/filament/admin/theme.css'],
             refresh: true,
         }),
         tailwindcss(),

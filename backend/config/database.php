@@ -97,6 +97,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Laravel writes timestamps without an offset, so the session must share the app's zone.
+            'timezone' => env('DB_TIMEZONE', env('APP_TIMEZONE', 'Asia/Tehran')),
         ],
 
         'sqlsrv' => [

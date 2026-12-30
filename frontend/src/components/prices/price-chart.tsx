@@ -7,9 +7,18 @@ import {
   type IChartApi, type ISeriesApi, type SeriesType, type UTCTimestamp,
 } from "lightweight-charts"
 import { api, type Range } from "@/lib/api"
+import { CHARTABLE } from "@/lib/chartable"
+
+export { CHARTABLE }
 import { formatPct, formatPrice, jalaliDate } from "@/lib/format"
 import { usePrices } from "@/hooks/use-prices"
 import { Segmented } from "./segmented"
+import { useTheme } from "@/lib/theme"
+
+const PALETTE = {
+  light: { text: "#8F8676", grid: "#F0EBE1", gold: "#C38A1E", up: "#16A34A", down: "#DC2626", label: "#1C1A17" },
+  dark: { text: "#8C8475", grid: "#211E19", gold: "#E8B046", up: "#3DD68C", down: "#F2685F", label: "#3D372F" },
+}
 
 const RANGES: { value: Range; label: string }[] = [
   { value: "1w", label: "هفته" },
@@ -20,14 +29,6 @@ const RANGES: { value: Range; label: string }[] = [
   { value: "all", label: "همه" },
 ]
 
-export const CHARTABLE = [
-  { value: "silver-999-9", label: "نقره ۹۹۹٫۹" },
-  { value: "gold-18", label: "طلای ۱۸" },
-  { value: "xag-usd", label: "اونس نقره" },
-  { value: "xau-usd", label: "اونس طلا" },
-  { value: "usdt", label: "تتر" },
-  { value: "gold-silver-ratio", label: "نسبت طلا/نقره" },
-]
 
 /** Price chart: daily candles (hourly for one week), candle or line, Jalali dates in Tehran time. */
 export function PriceChart({ slug, onSlugChange, defaultRange = "3m", height = 300, showPicker = false }: {
@@ -62,6 +63,8 @@ export function PriceChart({ slug, onSlugChange, defaultRange = "3m", height = 3
   const chart = useRef<IChartApi | null>(null)
   const series = useRef<ISeriesApi<SeriesType> | null>(null)
   const decimals = data?.decimals ?? 0
+  const theme = useTheme()
+  const tone = PALETTE[theme]
 
   // Create the chart once.
   useEffect(() => {
@@ -69,17 +72,17 @@ export function PriceChart({ slug, onSlugChange, defaultRange = "3m", height = 3
     const c = createChart(box.current, {
       height,
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: "#8F8676", fontFamily: "var(--font-vazirmatn), Tahoma", attributionLogo: false },
-      grid: { vertLines: { visible: false }, horzLines: { color: "#F0EBE1" } },
+      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: tone.text, fontFamily: "var(--font-vazirmatn), Tahoma", attributionLogo: false },
+      grid: { vertLines: { visible: false }, horzLines: { color: tone.grid } },
       rightPriceScale: { borderVisible: false },
       timeScale: { borderVisible: false, rightOffset: 2, fixLeftEdge: true, fixRightEdge: true, tickMarkFormatter: (t: UTCTimestamp) => jalaliDate(t * 1000) },
-      crosshair: { mode: CrosshairMode.Magnet, horzLine: { labelBackgroundColor: "#C38A1E" }, vertLine: { labelBackgroundColor: "#1C1A17" } },
+      crosshair: { mode: CrosshairMode.Magnet, horzLine: { labelBackgroundColor: tone.gold }, vertLine: { labelBackgroundColor: tone.label } },
       localization: { locale: "fa-IR", timeFormatter: (t: UTCTimestamp) => jalaliDate(t * 1000, true) },
       handleScroll: { vertTouchDrag: false },
     })
     chart.current = c
     return () => { c.remove(); chart.current = null; series.current = null }
-  }, [height])
+  }, [height, tone])
 
   // (Re)build the series when data or kind changes.
   useEffect(() => {
@@ -90,30 +93,30 @@ export function PriceChart({ slug, onSlugChange, defaultRange = "3m", height = 3
 
     if (kind === "candle") {
       const s = c.addSeries(CandlestickSeries, {
-        upColor: "#16A34A", downColor: "#DC2626", wickUpColor: "#16A34A", wickDownColor: "#DC2626", borderVisible: false,
-        priceLineColor: "#C38A1E", priceLineStyle: LineStyle.Dashed, priceFormat,
+        upColor: tone.up, downColor: tone.down, wickUpColor: tone.up, wickDownColor: tone.down, borderVisible: false,
+        priceLineColor: tone.gold, priceLineStyle: LineStyle.Dashed, priceFormat,
       })
       s.setData(data.candles.map((k) => ({ time: k.t as UTCTimestamp, open: k.o, high: k.h, low: k.l, close: k.c })))
       series.current = s
     } else {
       const s = c.addSeries(AreaSeries, {
-        lineColor: "#C38A1E", topColor: "rgba(232,176,70,.35)", bottomColor: "rgba(232,176,70,0)", lineWidth: 2,
-        priceLineColor: "#C38A1E", priceLineStyle: LineStyle.Dashed, priceFormat,
+        lineColor: tone.gold, topColor: "rgba(232,176,70,.35)", bottomColor: "rgba(232,176,70,0)", lineWidth: 2,
+        priceLineColor: tone.gold, priceLineStyle: LineStyle.Dashed, priceFormat,
       })
       s.setData(data.candles.map((k) => ({ time: k.t as UTCTimestamp, value: k.c })))
       series.current = s
     }
     const fit = requestAnimationFrame(() => c.timeScale().fitContent())
     return () => cancelAnimationFrame(fit)
-  }, [data, kind, decimals])
+  }, [data, kind, decimals, tone])
 
   const name = data?.name ?? CHARTABLE.find((c) => c.value === slug)?.label ?? ""
 
   return (
-    <div className="rounded-[22px] border border-line bg-white p-4 sm:p-[22px]">
+    <div className="rounded-[20px] border border-line bg-card p-4 sm:p-[22px]">
       <div className="flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-center">
-        <h3 className="font-bold">روند {name}</h3>
-        <div className="flex flex-wrap gap-2.5">
+        <h3 className="font-medium">روند {name}</h3>
+        <div className="flex max-w-full min-w-0 flex-wrap gap-2.5">
           <Segmented label="بازهٔ زمانی" value={range} onChange={setRange} options={RANGES} />
           <Segmented label="نوع نمودار" value={kind} onChange={setKind} options={[{ value: "line", label: "خطی" }, { value: "candle", label: "شمعی" }]} />
         </div>
@@ -142,7 +145,7 @@ function Stat({ label, value, tone = "" }: { label: string; value: string; tone?
   return (
     <div>
       <dt>{label}</dt>
-      <dd className={`num mt-0.5 block text-lg font-bold text-ink ${tone}`}>{value}</dd>
+      <dd className={`num mt-0.5 block text-lg font-medium text-ink ${tone}`}>{value}</dd>
     </div>
   )
 }

@@ -3,6 +3,7 @@
 namespace App\Pricing;
 
 use App\Events\PricesUpdated;
+use App\Growth\PriceAlertChecker;
 use App\Models\Instrument;
 use App\Models\PriceOverride;
 use App\Models\PriceSource;
@@ -140,6 +141,11 @@ class PriceService
         Cache::forever(self::SNAPSHOT_KEY, $snapshot);
 
         if ($changed !== []) {
+            try {
+                app(PriceAlertChecker::class)->check(array_intersect_key($snapshot['quotes'], array_flip($changed)));
+            } catch (Throwable $e) {
+                Log::error('Price alert check failed: '.$e->getMessage());
+            }
             try {
                 broadcast(new PricesUpdated($snapshot['updated_at'], app(QuotePresenter::class)->present($snapshot, $changed)));
             } catch (Throwable $e) {

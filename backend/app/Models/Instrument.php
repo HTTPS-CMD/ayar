@@ -4,16 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class Instrument extends Model
 {
     public const GROUPS = [
         'silver' => 'نقره ایران',
         'gold' => 'طلا',
+        'coin' => 'سکه',
         'global' => 'جهانی',
         'havaleh' => 'حواله',
         'shot' => 'ساچمه و خام',
         'fx' => 'ارز',
+        'crypto' => 'رمزارز',
     ];
 
     public const UNITS = ['irt' => 'تومان', 'usd' => 'دلار', 'ratio' => 'نسبت'];
@@ -32,7 +35,7 @@ class Instrument extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => \Illuminate\Support\Facades\Cache::forget('instruments.public'));
+        static::saved(fn () => Cache::forget('instruments.public'));
     }
 
     public function overrides(): HasMany

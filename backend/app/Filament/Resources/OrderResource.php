@@ -2,21 +2,33 @@
 
 namespace App\Filament\Resources;
 
+use App\Admin\CsvExport;
+use App\Admin\Jalali;
 use App\Filament\Resources\OrderResource\Pages;
 use App\Models\Order;
+use App\Providers\Filament\AdminPanelProvider;
+use App\Shop\CheckoutService;
 use BackedEnum;
+use Carbon\Carbon;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class OrderResource extends Resource
 {
@@ -28,7 +40,7 @@ class OrderResource extends Resource
 
     protected static ?string $pluralModelLabel = 'سفارش‌ها';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'فروشگاه';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_SALES;
 
     protected static ?int $navigationSort = 1;
 
@@ -87,22 +99,63 @@ class OrderResource extends Resource
             ->modifyQueryUsing(fn ($query) => $query->with('latestPayment'))
             ->poll('30s')
             ->columns([
-                TextColumn::make('code')->label('شماره')->searchable(),
+                TextColumn::make('code')->label('شماره')->searchable()->copyable()->copyMessage('شماره کپی شد'),
                 TextColumn::make('recipient_name')->label('خریدار')->description(fn (Order $o) => $o->recipient_mobile)->searchable(['recipient_name', 'recipient_mobile']),
                 TextColumn::make('total')->label('مبلغ (تومان)')->numeric()->sortable(),
                 TextColumn::make('status')->label('وضعیت')->badge()->formatStateUsing(fn ($state) => Order::STATUSES[$state] ?? $state)->color(fn ($state) => self::statusColor($state))
                     ->description(fn (Order $o) => $o->latestPayment?->status === 'review' ? 'پرداخت نیاز به بررسی دارد' : null),
-                TextColumn::make('delivery_method')->label('تحویل')->formatStateUsing(fn ($state) => $state === 'post' ? 'پست' : 'حضوری'),
-                TextColumn::make('created_at')->label('ثبت')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('delivery_method')->label('تحویل')->formatStateUsing(fn ($state) => $state === 'post' ? 'پست' : 'حضوری')->toggleable(),
+                TextColumn::make('items_count')->label('اقلام')->counts('items')->numeric()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('ثبت')->sortable()->toggleable()
+                    ->formatStateUsing(fn ($state) => Jalali::format($state))->tooltip(fn (Order $o) => $o->created_at?->format('Y-m-d H:i')),
+                TextColumn::make('paid_at')->label('پرداخت')->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true)
+                    ->formatStateUsing(fn ($state) => Jalali::format($state)),
             ])
-            ->filters([SelectFilter::make('status')->label('وضعیت')->options(Order::STATUSES)])
+            ->filters([
+                SelectFilter::make('status')->label('وضعیت')->options(Order::STATUSES),
+                SelectFilter::make('delivery_method')->label('تحویل')->options(Order::DELIVERY),
+                Filter::make('payment_review')->label('پرداخت نیازمند بررسی')->toggle()
+                    ->query(fn (Builder $q) => $q->whereHas('latestPayment', fn ($p) => $p->where('status', 'review'))),
+                Filter::make('created')->label('تاریخ ثبت')
+                    ->schema([
+                        DatePicker::make('from')->label('از (میلادی)')->native(false)->displayFormat('Y/m/d'),
+                        DatePicker::make('until')->label('تا (میلادی)')->native(false)->displayFormat('Y/m/d'),
+                    ])
+                    ->query(fn (Builder $q, array $data) => $q
+                        ->when($data['from'] ?? null, fn ($q, $d) => $q->whereDate('created_at', '>=', $d))
+                        ->when($data['until'] ?? null, fn ($q, $d) => $q->whereDate('created_at', '<=', $d)))
+                    ->indicateUsing(fn (array $data) => array_filter([
+                        ($data['from'] ?? null) ? 'از '.Jalali::format(Carbon::parse($data['from']), 'd MMMM y') : null,
+                        ($data['until'] ?? null) ? 'تا '.Jalali::format(Carbon::parse($data['until']), 'd MMMM y') : null,
+                    ])),
+            ])
+            ->filtersFormColumns(2)
             ->recordActions([
-                ViewAction::make(),
+                // A drawer with the same summary as the order page, without leaving the list.
+                Action::make('peek')->label('نگاه سریع')->icon(Heroicon::OutlinedEye)->color('gray')
+                    ->slideOver()->modalWidth(Width::TwoExtraLarge)
+                    ->modalHeading(fn (Order $o) => 'سفارش '.$o->code)
+                    ->schema(fn (Schema $schema) => self::infolist($schema))
+                    ->modalSubmitAction(false)->modalCancelActionLabel('بستن'),
                 self::recheckAction(),
-                self::statusAction(),
-                Action::make('invoice')->label('فاکتور')->icon(Heroicon::OutlinedDocumentText)
-                    ->visible(fn (Order $o) => $o->isPaid())
-                    ->url(fn (Order $o) => route('admin.invoice', $o), shouldOpenInNewTab: true),
+                ActionGroup::make([
+                    ViewAction::make()->label('صفحهٔ سفارش')->icon(Heroicon::OutlinedArrowTopRightOnSquare),
+                    self::statusAction(),
+                    Action::make('invoice')->label('فاکتور')->icon(Heroicon::OutlinedDocumentText)
+                        ->visible(fn (Order $o) => $o->isPaid())
+                        ->url(fn (Order $o) => route('admin.invoice', $o), shouldOpenInNewTab: true),
+                ])->tooltip('کارهای بیشتر'),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    CsvExport::bulkAction('orders', [
+                        'شماره' => 'code', 'خریدار' => 'recipient_name', 'موبایل' => 'recipient_mobile',
+                        'مبلغ (تومان)' => 'total', 'وضعیت' => fn (Order $o) => Order::STATUSES[$o->status] ?? $o->status,
+                        'تحویل' => fn (Order $o) => Order::DELIVERY[$o->delivery_method] ?? $o->delivery_method,
+                        'ثبت' => fn (Order $o) => Jalali::format($o->created_at, 'y/MM/dd HH:mm'),
+                        'پرداخت' => fn (Order $o) => Jalali::format($o->paid_at, 'y/MM/dd HH:mm'),
+                    ]),
+                ])->label('کارهای گروهی'),
             ]);
     }
 
@@ -114,8 +167,8 @@ class OrderResource extends Resource
             ->requiresConfirmation()
             ->modalDescription(fn (Order $o) => 'خطای قبلی: '.$o->latestPayment?->error)
             ->action(function (Order $o) {
-                $order = app(\App\Shop\CheckoutService::class)->recheck($o->latestPayment);
-                \Filament\Notifications\Notification::make()
+                $order = app(CheckoutService::class)->recheck($o->latestPayment);
+                Notification::make()
                     ->title($order->isPaid() ? 'پرداخت تأیید شد.' : ($order->latestPayment()->first()?->status === 'review' ? 'درگاه هنوز پاسخ روشنی نداد.' : 'درگاه پرداخت را تأیید نکرد؛ سفارش لغو شد.'))
                     ->{$order->isPaid() ? 'success' : 'warning'}()->send();
             });

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="wrap pt-10 sm:pt-14">
-      <SectionHead kicker="نمودار" title="نمودار قیمت" sub="کندل روزانه از آذر ۱۴۰۲؛ در بازهٔ یک‌هفته‌ای کندل ساعتی." />
+    <div className="wrap pt-10 lg:pt-16">
+      <SectionHead as="h1" title="نمودار قیمت" sub="کندل روزانه از آذر ۱۴۰۲؛ در بازهٔ یک‌هفته‌ای کندل ساعتی." />
       <Suspense>
         <ChartPage />
       </Suspense>

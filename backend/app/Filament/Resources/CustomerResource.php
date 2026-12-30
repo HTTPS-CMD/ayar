@@ -2,9 +2,13 @@
 
 namespace App\Filament\Resources;
 
+use App\Admin\CsvExport;
+use App\Admin\Jalali;
 use App\Filament\Resources\CustomerResource\Pages;
 use App\Models\User;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -13,6 +17,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class CustomerResource extends Resource
@@ -25,11 +31,11 @@ class CustomerResource extends Resource
 
     protected static ?string $modelLabel = 'کاربر';
 
-    protected static ?string $pluralModelLabel = 'کاربران';
+    protected static ?string $pluralModelLabel = 'مشتریان و مدیران';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'فروشگاه';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_CUSTOMERS;
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {
@@ -50,8 +56,24 @@ class CustomerResource extends Resource
             TextColumn::make('mobile')->label('موبایل')->searchable()->placeholder('—'),
             TextColumn::make('orders_count')->label('سفارش‌ها')->counts('orders'),
             IconColumn::make('is_admin')->label('مدیر')->boolean(),
-            TextColumn::make('created_at')->label('عضویت')->dateTime('Y-m-d'),
-        ])->recordActions([EditAction::make()]);
+            TextColumn::make('email')->label('ایمیل')->placeholder('—')->searchable()->toggleable(isToggledHiddenByDefault: true),
+            TextColumn::make('created_at')->label('عضویت')->sortable()->formatStateUsing(fn ($state) => Jalali::format($state, 'd MMMM y')),
+        ])
+            ->filters([
+                TernaryFilter::make('is_admin')->label('مدیر'),
+                Filter::make('buyers')->label('فقط خریداران')->toggle()
+                    ->query(fn ($q) => $q->whereHas('orders', fn ($o) => $o->whereNotNull('paid_at'))),
+            ])
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    CsvExport::bulkAction('customers', [
+                        'نام' => 'name', 'موبایل' => 'mobile', 'ایمیل' => 'email', 'مدیر' => 'is_admin',
+                        'سفارش‌ها' => fn ($u) => $u->orders()->count(),
+                        'عضویت' => fn ($u) => Jalali::format($u->created_at, 'y/MM/dd'),
+                    ]),
+                ])->label('کارهای گروهی'),
+            ]);
     }
 
     public static function canCreate(): bool

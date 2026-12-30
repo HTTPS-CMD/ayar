@@ -55,8 +55,8 @@ export function Calculator() {
   const purities = metal === "silver" ? SILVER : GOLD
 
   return (
-    <form className="rounded-[22px] border border-line bg-white p-5 sm:p-[22px]" onSubmit={(e) => e.preventDefault()} aria-labelledby="calc-title">
-      <h3 id="calc-title" className="font-bold">ماشین‌حساب ارزش طلا و نقره</h3>
+    <form className="rounded-[20px] border border-line bg-card p-5 sm:p-[22px]" onSubmit={(e) => e.preventDefault()} aria-labelledby="calc-title">
+      <h3 id="calc-title" className="font-medium">ماشین‌حساب ارزش طلا و نقره</h3>
 
       <Field label="فلز">
         <Segmented label="فلز" tone="chips" value={metal} onChange={(m) => { setMetal(m); setSlug(m === "silver" ? "silver-999-9" : "gold-18") }}
@@ -70,7 +70,7 @@ export function Calculator() {
       </Field>
 
       <label htmlFor="calc-grams" className="mb-1.5 mt-3.5 block text-[13px] font-semibold text-sub">وزن دلخواه (گرم)</label>
-      <div className="flex h-12 items-center justify-between rounded-xl border border-line bg-[#FCFBF8] px-3.5 focus-within:border-gold-dark">
+      <div className="flex h-12 items-center justify-between rounded-xl border border-line bg-background px-3.5 focus-within:border-gold-dark">
         <input
           id="calc-grams"
           inputMode="decimal"
@@ -85,13 +85,13 @@ export function Calculator() {
       </div>
       {errors.grams && <p id="calc-error" className="mt-1.5 text-[13px] text-down">{errors.grams.message}</p>}
 
-      <div className="mt-[18px] rounded-2xl border-r-4 border-gold bg-ink p-[18px] text-white" aria-live="polite" aria-busy={isFetching}>
-        <span className="text-[13px] text-[#A89F8F]">ارزش تقریبی فلز با نرخ همین لحظه</span>
-        <b className="mt-1 block text-[26px] font-black sm:text-[30px]">
+      <div className="mt-[18px] rounded-xl bg-sand p-5" aria-live="polite" aria-busy={isFetching}>
+        <span className="text-[13px] text-sub">ارزش تقریبی فلز با نرخ همین لحظه</span>
+        <b className="mt-1 block text-[26px] font-semibold sm:text-[30px]">
           {data && grams !== null ? <span className="num">{formatPrice(data.value)}</span> : "—"}{" "}
-          <small className="text-sm font-medium text-[#A89F8F]">تومان</small>
+          <small className="text-sm font-medium text-sub">تومان</small>
         </b>
-        <small className="text-[12.5px] text-[#A89F8F]">
+        <small className="text-[12.5px] text-sub">
           {isError ? "قیمت در دسترس نیست؛ دوباره تلاش می‌شود." : data ? (
             <>نرخ هر گرم <span className="num">{formatPrice(data.rate)}</span> · ≈ <span className="num">{data.fine_ounces}</span> اونس خالص{data.global_usd !== null && <> · ارزش جهانی ≈ <span className="num">{formatPrice(data.global_usd)}$</span></>}</>
           ) : " "}

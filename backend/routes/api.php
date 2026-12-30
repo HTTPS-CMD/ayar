@@ -4,7 +4,10 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PostController;
+use App\Http\Controllers\Api\PriceAlertController;
 use App\Http\Controllers\Api\PriceController;
+use App\Http\Controllers\Api\SellRequestController;
 use App\Http\Controllers\Api\ShopController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +21,13 @@ Route::prefix('v1')->group(function () {
         Route::get('products', [ShopController::class, 'index']);
         Route::get('products/{slug}', [ShopController::class, 'show']);
         Route::get('brands', [ShopController::class, 'brands']);
+
+        Route::get('posts', [PostController::class, 'index']);
+        Route::get('posts/{slug}', [PostController::class, 'show']);
+        Route::get('sitemap/posts', [PostController::class, 'sitemap']);
     });
+
+    Route::post('sell-requests', [SellRequestController::class, 'store'])->middleware('throttle:sell-requests');
 
     Route::middleware('throttle:auth')->group(function () {
         Route::post('auth/otp', [AuthController::class, 'sendCode']);
@@ -38,5 +47,9 @@ Route::prefix('v1')->group(function () {
         Route::get('orders', [OrderController::class, 'index']);
         Route::get('orders/{order}', [OrderController::class, 'show']);
         Route::get('orders/{order}/invoice', [OrderController::class, 'invoice']);
+
+        Route::get('alerts', [PriceAlertController::class, 'index']);
+        Route::post('alerts', [PriceAlertController::class, 'store']);
+        Route::delete('alerts/{alert}', [PriceAlertController::class, 'destroy']);
     });
 });

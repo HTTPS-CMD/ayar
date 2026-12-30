@@ -99,3 +99,15 @@ it('marks prices built on a stale input as stale', function () {
 
     expect($q['silver-999-9']->stale)->toBeTrue();
 });
+
+it('publishes the coins, extra currencies and ether straight from their inputs', function () {
+    $q = (new PricingEngine)->compute(inputs([
+        Sym::COIN_BAHAR_IRT => 247_000_400.0, Sym::PARSIAN_200_IRT => 5_386_050.0, Sym::TRY_IRT => 5_640.0, Sym::ETH_IRT => 395_726_560.0,
+    ]), SETTINGS);
+
+    expect($q['coin-bahar']->price)->toBe(247_000_000.0)   // gold rounding
+        ->and($q['parsian-200']->price)->toBe(5_386_050.0)  // no rounding
+        ->and($q['try']->price)->toBe(5_640.0)
+        ->and($q['eth']->origin)->toBe('test')
+        ->and($q)->not->toHaveKey('cny');
+});

@@ -22,9 +22,9 @@ export default function CartPage() {
     return (
       <Shell>
         <div className="rounded-[20px] border border-line bg-card px-6 py-16 text-center">
-          <p className="text-lg font-bold">سبد خرید شما خالی است</p>
+          <p className="text-lg font-medium">سبد خرید شما خالی است</p>
           <p className="mt-2 text-sm text-sub">شمش‌های طلا و نقره را در فروشگاه ببینید.</p>
-          <Link href="/shop" className="mt-6 inline-flex h-[46px] items-center rounded-xl bg-gold px-6 text-sm font-bold text-ink hover:bg-gold-light">رفتن به فروشگاه</Link>
+          <Link href="/shop" className="mt-6 inline-flex h-[46px] items-center rounded-xl bg-gold px-6 text-sm font-medium text-on-gold hover:bg-gold-light">رفتن به فروشگاه</Link>
         </div>
       </Shell>
     )
@@ -41,24 +41,24 @@ export default function CartPage() {
       <div className="grid gap-6 lg:grid-cols-[1fr_340px] [&>*]:min-w-0">
         <ul className="space-y-3" aria-label="کالاهای سبد">
           {rows.map(({ line, p }) => (
-            <li key={line.product_id} className="flex gap-3 rounded-[18px] border border-line bg-card p-3 sm:gap-4 sm:p-4">
+            <li key={line.product_id} className="flex gap-3 rounded-xl border border-line bg-card p-3 sm:gap-4 sm:p-4">
               {p ? <ProductArt p={p} className="size-20 shrink-0 rounded-xl [&>div]:scale-50 sm:size-24" /> : <div className="size-20 shrink-0 rounded-xl bg-line sm:size-24" />}
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  {p ? <Link href={`/shop/${p.slug}`} className="font-bold leading-7 hover:text-gold-dark">{p.name}</Link> : <span className="text-sub">{isPending ? "…" : "این محصول دیگر فروخته نمی‌شود"}</span>}
+                  {p ? <Link href={`/shop/${p.slug}`} className="font-medium leading-7 hover:text-gold-dark">{p.name}</Link> : <span className="text-sub">{isPending ? "…" : "این محصول دیگر فروخته نمی‌شود"}</span>}
                   <button type="button" onClick={() => remove(line.product_id)} aria-label="حذف از سبد" className="grid size-9 shrink-0 place-items-center rounded-lg text-mute hover:bg-background hover:text-down"><Trash2 className="size-4" /></button>
                 </div>
-                {p && !p.in_stock && <p className="text-xs font-bold text-down">ناموجود شد؛ لطفاً حذف کنید.</p>}
-                {p && p.in_stock && line.quantity > p.stock && <p className="text-xs font-bold text-down">فقط {toFaDigits(p.stock)} عدد موجود است.</p>}
+                {p && !p.in_stock && <p className="text-xs font-medium text-down">ناموجود شد؛ لطفاً حذف کنید.</p>}
+                {p && p.in_stock && line.quantity > p.stock && <p className="text-xs font-medium text-down">فقط {toFaDigits(p.stock)} عدد موجود است.</p>}
                 <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
                   <div className="flex h-10 items-center rounded-lg border border-line" role="group" aria-label="تعداد">
-                    <button type="button" onClick={() => setQuantity(line.product_id, line.quantity + 1)} aria-label="یکی بیشتر" className="grid size-10 place-items-center text-sub hover:text-foreground"><Plus className="size-4" /></button>
-                    <output className="num w-7 text-center font-bold">{toFaDigits(line.quantity)}</output>
-                    <button type="button" onClick={() => setQuantity(line.product_id, line.quantity - 1)} disabled={line.quantity <= 1} aria-label="یکی کمتر" className="grid size-10 place-items-center text-sub hover:text-foreground disabled:opacity-30"><Minus className="size-4" /></button>
+                    <button type="button" onClick={() => setQuantity(line.product_id, line.quantity + 1)} aria-label="یکی بیشتر" className="grid size-10 place-items-center text-sub hover:text-gold-dark"><Plus className="size-4" /></button>
+                    <output className="num w-7 text-center font-medium">{toFaDigits(line.quantity)}</output>
+                    <button type="button" onClick={() => setQuantity(line.product_id, line.quantity - 1)} disabled={line.quantity <= 1} aria-label="یکی کمتر" className="grid size-10 place-items-center text-sub hover:text-gold-dark disabled:opacity-30"><Minus className="size-4" /></button>
                   </div>
                   {p?.price != null && (
                     <div className="text-left">
-                      <div className="num font-extrabold">{formatPrice(p.price * line.quantity)}</div>
+                      <div className="num font-semibold">{formatPrice(p.price * line.quantity)}</div>
                       <small className="text-xs text-sub">تومان</small>
                     </div>
                   )}
@@ -68,14 +68,14 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <aside className="h-fit rounded-[20px] bg-ink p-5 text-white lg:sticky lg:top-24">
-          <div className="flex justify-between text-sm text-[#BDB4A4]"><span>جمع تقریبی</span><span>با نرخ همین لحظه</span></div>
-          <div className="mt-1 text-[28px] font-black text-gold-light"><span className="num">{formatPrice(total)}</span> <small className="text-sm font-medium text-[#BDB4A4]">تومان</small></div>
-          <p className="mt-3 text-[12.5px] leading-6 text-[#A89F8F]">در مرحلهٔ بعد قیمت سبد شما برای ۵ دقیقه قفل می‌شود تا با خیال راحت پرداخت کنید.</p>
-          <button type="button" onClick={checkout} disabled={isPending || unavailable} className="mt-4 h-[50px] w-full rounded-xl bg-gold text-[15px] font-bold text-ink hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-50">
+        <aside className="h-fit rounded-[20px] bg-sand p-5 lg:sticky lg:top-24">
+          <div className="flex justify-between text-sm text-sub"><span>جمع تقریبی</span><span>با نرخ همین لحظه</span></div>
+          <div className="mt-1 text-[28px] font-semibold text-foreground"><span className="num">{formatPrice(total)}</span> <small className="text-sm font-medium text-sub">تومان</small></div>
+          <p className="mt-3 text-[12.5px] leading-6 text-sub">در مرحلهٔ بعد قیمت سبد شما برای ۵ دقیقه قفل می‌شود تا با خیال راحت پرداخت کنید.</p>
+          <button type="button" onClick={checkout} disabled={isPending || unavailable} className="mt-4 h-[50px] w-full rounded-xl bg-gold text-[15px] font-medium text-on-gold hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-50">
             {signedIn ? "ادامه و ثبت سفارش" : "ورود و ثبت سفارش"}
           </button>
-          <Link href="/shop" className="mt-3 block text-center text-sm text-[#CFC7B8] hover:text-gold-light">ادامهٔ خرید</Link>
+          <Link href="/shop" className="mt-3 block text-center text-sm text-sub hover:text-gold-dark">ادامهٔ خرید</Link>
         </aside>
       </div>
     </Shell>
@@ -85,7 +85,7 @@ export default function CartPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="wrap pb-6 pt-8 sm:pt-12">
-      <h1 className="mb-6 text-[26px] font-black">سبد خرید</h1>
+      <h1 className="mb-6 text-[26px] font-semibold">سبد خرید</h1>
       {children}
     </div>
   )

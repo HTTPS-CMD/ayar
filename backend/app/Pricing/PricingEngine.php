@@ -21,6 +21,20 @@ use Carbon\CarbonImmutable;
  */
 class PricingEngine
 {
+    /** Prices published straight from one input (instrument slug => [symbol, rounding kind or null]). */
+    public const DIRECT = [
+        'coin-bahar' => [Sym::COIN_BAHAR_IRT, 'gold'],
+        'coin-nim' => [Sym::COIN_NIM_IRT, 'gold'],
+        'coin-rob' => [Sym::COIN_ROB_IRT, 'gold'],
+        'coin-gerami' => [Sym::COIN_GERAMI_IRT, 'gold'],
+        'parsian-200' => [Sym::PARSIAN_200_IRT, null],
+        'parsian-500' => [Sym::PARSIAN_500_IRT, null],
+        'try' => [Sym::TRY_IRT, null],
+        'cny' => [Sym::CNY_IRT, null],
+        'btc' => [Sym::BTC_IRT, null],
+        'eth' => [Sym::ETH_IRT, null],
+    ];
+
     /** @var array<string, Quote> */
     private array $quotes = [];
 
@@ -53,6 +67,9 @@ class PricingEngine
         $this->fromInput('gbp', Sym::GBP_IRT);
         $this->fromInput('aed', Sym::AED_IRT);
         $this->fromInput('coin-emami', Sym::COIN_EMAMI_IRT, 'gold');
+        foreach (self::DIRECT as $slug => [$symbol, $round]) {
+            $this->fromInput($slug, $symbol, $round);
+        }
 
         // Global.
         if ($xau && $xag) {

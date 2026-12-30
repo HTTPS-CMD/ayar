@@ -62,15 +62,15 @@ function Login() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-[24px] border border-line bg-card p-6 sm:p-8">
-      <h1 className="text-[22px] font-black">ورود یا ثبت‌نام</h1>
+    <div className="mx-auto max-w-md rounded-[20px] border border-line bg-card p-6 sm:p-8">
+      <h1 className="text-[22px] font-semibold">ورود یا ثبت‌نام</h1>
       {step === "mobile" ? (
         <form onSubmit={send} className="mt-5 space-y-4" noValidate>
           <p className="text-sm leading-7 text-sub">شمارهٔ موبایل خود را وارد کنید تا کد ورود برایتان پیامک شود.</p>
           <Field id="mobile" label="شمارهٔ موبایل" error={error ?? undefined}>
             <input id="mobile" dir="ltr" inputMode="tel" autoComplete="tel" autoFocus placeholder="09xxxxxxxxx" value={mobile} onChange={(e) => setMobile(e.target.value)} className={cn(inputClass(!!error), "text-left text-lg tracking-wider")} aria-invalid={!!error} />
           </Field>
-          <button type="submit" disabled={busy || toLatin(mobile).replace(/\D/g, "").length < 10} className="h-12 w-full rounded-xl bg-ink font-bold text-gold-light hover:bg-ink-2 disabled:opacity-50">
+          <button type="submit" disabled={busy || toLatin(mobile).replace(/\D/g, "").length < 10} className="h-12 w-full rounded-lg bg-gold font-medium text-on-gold hover:bg-gold-light active:translate-y-px disabled:opacity-50">
             {busy ? "در حال ارسال…" : "دریافت کد"}
           </button>
         </form>
@@ -78,7 +78,7 @@ function Login() {
         <form onSubmit={(e) => { e.preventDefault(); void verify() }} className="mt-5 space-y-4" noValidate>
           <p className="text-sm leading-7 text-sub">
             کد ۵ رقمی ارسال‌شده به <b className="num text-foreground" dir="ltr">{toFaDigits(mobile)}</b> را وارد کنید.{" "}
-            <button type="button" onClick={() => { setStep("mobile"); setCode(""); setError(null) }} className="font-bold text-gold-dark hover:underline">تغییر شماره</button>
+            <button type="button" onClick={() => { setStep("mobile"); setCode(""); setError(null) }} className="font-medium text-gold-dark hover:underline">تغییر شماره</button>
           </p>
           <Field id="code" label="کد ورود" error={error ?? undefined}>
             <input
@@ -98,11 +98,11 @@ function Login() {
               aria-invalid={!!error}
             />
           </Field>
-          <button type="submit" disabled={busy || code.length !== 5} className="h-12 w-full rounded-xl bg-ink font-bold text-gold-light hover:bg-ink-2 disabled:opacity-50">
+          <button type="submit" disabled={busy || code.length !== 5} className="h-12 w-full rounded-lg bg-gold font-medium text-on-gold hover:bg-gold-light active:translate-y-px disabled:opacity-50">
             {busy ? "در حال بررسی…" : "ورود"}
           </button>
           <p className="text-center text-sm text-sub">
-            {wait > 0 ? <>ارسال دوباره تا {toFaDigits(wait)} ثانیهٔ دیگر</> : <button type="button" onClick={() => send()} disabled={busy} className="font-bold text-gold-dark hover:underline">ارسال دوبارهٔ کد</button>}
+            {wait > 0 ? <>ارسال دوباره تا {toFaDigits(wait)} ثانیهٔ دیگر</> : <button type="button" onClick={() => send()} disabled={busy} className="font-medium text-gold-dark hover:underline">ارسال دوبارهٔ کد</button>}
           </p>
         </form>
       )}

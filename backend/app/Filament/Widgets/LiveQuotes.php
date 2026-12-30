@@ -13,9 +13,11 @@ class LiveQuotes extends Widget
 {
     protected string $view = 'filament.widgets.live-quotes';
 
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 2];
 
     protected static ?int $sort = 1;
+
+    protected static bool $isDiscovered = false;
 
     protected function getViewData(): array
     {

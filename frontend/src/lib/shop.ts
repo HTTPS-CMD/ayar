@@ -102,7 +102,7 @@ function base() {
   return typeof window === "undefined" ? process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL : process.env.NEXT_PUBLIC_API_URL
 }
 
-async function request<T>(path: string, schema: z.ZodType<T> | null, init: RequestInit & { next?: { revalidate?: number } } = {}): Promise<T> {
+export async function request<T>(path: string, schema: z.ZodType<T> | null, init: RequestInit & { next?: { revalidate?: number } } = {}): Promise<T> {
   const token = typeof window === "undefined" ? null : useSession.getState().token
   const res = await fetch(`${base()}${path}`, {
     ...init,
