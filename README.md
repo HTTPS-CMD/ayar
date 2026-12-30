@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Ayar logo" width="96">
+  <img src="docs/assets/logo.svg" alt="AYAR logo" width="260">
 </p>
 
 <h1 align="center">Ayar (عیار)</h1>

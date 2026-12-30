@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Ayar: live gold and silver prices">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="AYAR: live gold and silver prices">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6D77A"/>
+      <stop offset="0.5" stop-color="#C29330"/>
+      <stop offset="1" stop-color="#8A6420"/>
+    </linearGradient>
+  </defs>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#14110D"/>
       <stop offset="1" stop-color="#2A2116"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F6D77A"/>
-      <stop offset="1" stop-color="#C29330"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0 H0 V48" fill="none" stroke="#C29330" stroke-opacity="0.08"/>
@@ -14,11 +17,15 @@
   </defs>
   <rect width="1280" height="640" fill="url(#bg)"/>
   <rect width="1280" height="640" fill="url(#grid)"/>
-  <path d="M840 430 L930 250 H1150 L1240 430 Z" fill="url(#gold)" opacity="0.9"/>
-  <path d="M930 250 L960 200 H1120 L1150 250 Z" fill="#F6D77A"/>
-  <path d="M840 430 H1240 L1220 470 H860 Z" fill="#7A5A17"/>
-  <text x="80" y="250" font-family="Helvetica, Arial, sans-serif" font-size="128" font-weight="700" fill="url(#gold)">Ayar</text>
-  <text x="80" y="320" font-family="Helvetica, Arial, sans-serif" font-size="44" fill="#F3EBDD">Live gold &amp; silver prices, and a shop</text>
-  <text x="80" y="380" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#C9B78F">Laravel 12 · Filament 4 · Next.js 15 · Docker</text>
+  <g transform="translate(80 150) scale(4.6)">
+    <g fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">
+  <path d="M2 38 L22 2 L42 38" />
+  <path d="M58 2 L74 20 L90 2 M74 20 L74 38" />
+  <path d="M106 38 L126 2 L146 38" />
+  <path d="M164 38 V2 H180 a9 9 0 0 1 0 18 H164 M178 20 L194 38" />
+</g>
+  </g>
+  <text x="80" y="370" font-family="Helvetica, Arial, sans-serif" font-size="46" fill="#F3EBDD">Live gold &amp; silver prices, and a shop</text>
+  <text x="80" y="425" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#C9B78F">Laravel 12 · Filament 4 · Next.js 15 · Docker</text>
   <text x="80" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#8C7D5E">ayarshemsh.ir</text>
 </svg>

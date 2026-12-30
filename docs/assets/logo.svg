@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ayar logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 260 100" role="img" aria-label="AYAR logo">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F6D77A"/>
       <stop offset="0.5" stop-color="#C29330"/>
-      <stop offset="1" stop-color="#7A5A17"/>
+      <stop offset="1" stop-color="#8A6420"/>
     </linearGradient>
   </defs>
-  <rect width="160" height="160" rx="36" fill="#14110D"/>
-  <path d="M30 104 L52 60 H108 L130 104 Z" fill="url(#g)"/>
-  <path d="M52 60 L66 46 H122 L108 60 Z" fill="#F6D77A" opacity="0.9"/>
-  <path d="M30 104 H130 L122 118 H38 Z" fill="#7A5A17"/>
-  <path d="M80 30 L86 40 L80 44 L74 40 Z" fill="#F6D77A"/>
+  <rect x="-30" y="-30" width="260" height="100" rx="18" fill="#14110D"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">
+  <path d="M2 38 L22 2 L42 38" />
+  <path d="M58 2 L74 20 L90 2 M74 20 L74 38" />
+  <path d="M106 38 L126 2 L146 38" />
+  <path d="M164 38 V2 H180 a9 9 0 0 1 0 18 H164 M178 20 L194 38" />
+</g>
 </svg>
