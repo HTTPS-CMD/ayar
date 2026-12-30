@@ -40,6 +40,8 @@ return [
         'relay_secret' => env('RELAY_SECRET'),
         'metalpriceapi_key' => env('METALPRICEAPI_KEY'),
         'goldapi_key' => env('GOLDAPI_KEY'),
+        'nerkh_token' => env('NERKH_API_TOKEN'),
+        'nerkh_base_url' => env('NERKH_BASE_URL', 'https://api.nerkh.io'),
     ],
 
     // SMS: log (local), kavenegar or melipayamak. Template ids come from the provider's panel.
@@ -52,6 +54,8 @@ return [
                 'otp' => env('KAVENEGAR_TPL_OTP', 'ayar-otp'),
                 'order_paid' => env('KAVENEGAR_TPL_ORDER_PAID', 'ayar-order-paid'),
                 'admin_new_order' => env('KAVENEGAR_TPL_ADMIN_ORDER', 'ayar-admin-order'),
+                'price_alert' => env('KAVENEGAR_TPL_PRICE_ALERT', 'ayar-price-alert'),
+                'admin_sell_request' => env('KAVENEGAR_TPL_ADMIN_SELL', 'ayar-admin-sell'),
             ],
         ],
         'melipayamak' => [
@@ -60,6 +64,8 @@ return [
                 'otp' => env('MELIPAYAMAK_BODY_OTP'),
                 'order_paid' => env('MELIPAYAMAK_BODY_ORDER_PAID'),
                 'admin_new_order' => env('MELIPAYAMAK_BODY_ADMIN_ORDER'),
+                'price_alert' => env('MELIPAYAMAK_BODY_PRICE_ALERT'),
+                'admin_sell_request' => env('MELIPAYAMAK_BODY_ADMIN_SELL'),
             ],
         ],
     ],

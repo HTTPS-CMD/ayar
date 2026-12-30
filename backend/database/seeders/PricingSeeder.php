@@ -23,7 +23,13 @@ class PricingSeeder extends Seeder
             ['gold-18', 'طلای ۱۸ عیار', 'گرم', 'gold', 'irt', 0, 750, true, true],
             ['gold-24', 'طلای ۲۴ عیار', 'گرم', 'gold', 'irt', 0, 999.9, false, true],
             ['gold-mesghal', 'مثقال طلا', 'آب‌شده', 'gold', 'irt', 0, 705, false, false],
-            ['coin-emami', 'سکهٔ امامی', 'سکه', 'gold', 'irt', 0, null, false, false],
+            ['coin-emami', 'سکهٔ امامی', 'سکه', 'coin', 'irt', 0, null, false, false],
+            ['coin-bahar', 'سکهٔ بهار آزادی', 'سکه', 'coin', 'irt', 0, null, true, false],
+            ['coin-nim', 'نیم‌سکه', 'سکه', 'coin', 'irt', 0, null, true, false],
+            ['coin-rob', 'ربع‌سکه', 'سکه', 'coin', 'irt', 0, null, false, false],
+            ['coin-gerami', 'سکهٔ گرمی', 'سکه', 'coin', 'irt', 0, null, true, false],
+            ['parsian-200', 'پارسیان ۲۰۰ سوت', 'پارسیان', 'coin', 'irt', 0, null, true, false],
+            ['parsian-500', 'پارسیان ۵۰۰ سوت', 'پارسیان', 'coin', 'irt', 0, null, true, false],
 
             ['xau-usd', 'اونس طلا', 'دلار', 'global', 'usd', 2, null, true, false],
             ['xag-usd', 'اونس نقره', 'دلار', 'global', 'usd', 2, null, true, false],
@@ -39,10 +45,15 @@ class PricingSeeder extends Seeder
             ['silver-raw', 'نقرهٔ خام', 'خام', 'shot', 'irt', 0, null, false, false],
 
             ['usdt', 'تتر', 'نوبیتکس', 'fx', 'irt', 0, null, true, false],
-            ['usd', 'دلار آزاد', 'ارز', 'fx', 'irt', 0, null, false, false],
-            ['euro', 'یورو', 'ارز', 'fx', 'irt', 0, null, false, false],
-            ['gbp', 'پوند', 'ارز', 'fx', 'irt', 0, null, false, false],
-            ['aed', 'درهم امارات', 'ارز', 'fx', 'irt', 0, null, false, false],
+            ['usd', 'دلار آزاد', 'ارز', 'fx', 'irt', 0, null, true, false],
+            ['euro', 'یورو', 'ارز', 'fx', 'irt', 0, null, true, false],
+            ['gbp', 'پوند', 'ارز', 'fx', 'irt', 0, null, true, false],
+            ['aed', 'درهم امارات', 'ارز', 'fx', 'irt', 0, null, true, false],
+            ['try', 'لیر ترکیه', 'ارز', 'fx', 'irt', 0, null, true, false],
+            ['cny', 'یوان چین', 'ارز', 'fx', 'irt', 0, null, true, false],
+
+            ['btc', 'بیت‌کوین', 'رمزارز', 'crypto', 'irt', 0, null, false, false],
+            ['eth', 'اتریوم', 'رمزارز', 'crypto', 'irt', 0, null, true, false],
         ];
 
         foreach ($instruments as $i => [$slug, $name, $tag, $group, $unit, $dec, $purity, $ticker, $calc]) {
@@ -60,6 +71,7 @@ class PricingSeeder extends Seeder
             ['pricedb', 'PriceDB / priceto.day (tgju)', 5, true, false, 300, 3 * 3600],
             ['metalpriceapi', 'MetalpriceAPI (کلید لازم)', 3, false, true, 600, 3600],
             ['goldapi_io', 'GoldAPI.io (کلید لازم)', 4, false, true, 600, 3600],
+            ['nerkh', 'nerkh.io (طلا، سکه، ارز و رمزارز)', 2, true, false, 60, 900],
         ];
 
         foreach ($sources as [$key, $name, $prio, $on, $relay, $interval, $stale]) {
