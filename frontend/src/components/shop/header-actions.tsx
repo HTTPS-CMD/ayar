@@ -13,12 +13,12 @@ export function HeaderActions() {
 
   return (
     <>
-      <Link href={hydrated && signedIn ? "/account" : "/login"} aria-label={hydrated && signedIn ? "حساب کاربری" : "ورود"} className="grid size-11 place-items-center rounded-[11px] border border-edge text-[#EDE6D8] transition hover:border-gold hover:text-gold-light">
+      <Link href={hydrated && signedIn ? "/account" : "/login"} aria-label={hydrated && signedIn ? "حساب کاربری" : "ورود"} className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sand">
         <UserRound className="size-5" />
       </Link>
-      <Link href="/cart" aria-label={shown ? `سبد خرید، ${toFaDigits(shown)} کالا` : "سبد خرید"} className="relative grid size-11 place-items-center rounded-[11px] border border-edge text-[#EDE6D8] transition hover:border-gold hover:text-gold-light">
+      <Link href="/cart" aria-label={shown ? `سبد خرید، ${toFaDigits(shown)} کالا` : "سبد خرید"} className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sand">
         <ShoppingBag className="size-5" />
-        {shown > 0 && <span className="absolute -left-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold leading-5 text-ink">{toFaDigits(shown)}</span>}
+        {shown > 0 && <span className="absolute left-0.5 top-0.5 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[12px] font-medium leading-5 text-on-gold">{toFaDigits(shown)}</span>}
       </Link>
     </>
   )

@@ -101,7 +101,7 @@ export default function CheckoutPage() {
       {notice && <p role="alert" className="mb-4 rounded-xl border border-gold/40 bg-gold-bg px-4 py-3 text-sm font-medium text-gold-text">{notice}</p>}
       <div className="grid gap-6 lg:grid-cols-[1fr_380px] [&>*]:min-w-0">
         <form id="checkout" onSubmit={submit} noValidate className="space-y-5 rounded-[20px] border border-line bg-card p-5 sm:p-6">
-          <h2 className="font-bold">مشخصات خریدار</h2>
+          <h2 className="font-medium">مشخصات خریدار</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="name" label="نام و نام خانوادگی" error={errors.recipient_name}>
               <input id="name" autoComplete="name" required value={form.recipient_name} onChange={set("recipient_name")} className={inputClass(!!errors.recipient_name)} aria-invalid={!!errors.recipient_name} />
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
           </div>
 
           <fieldset>
-            <legend className="mb-2 font-bold">روش تحویل</legend>
+            <legend className="mb-2 font-medium">روش تحویل</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {([["pickup", "تحویل حضوری", "دفتر عیار، بازار بزرگ حکیم اصفهان"], ["post", "ارسال پستی بیمه‌شده", "به سراسر ایران"]] as const).map(([v, t, d]) => (
                 <label key={v} className={cn("flex cursor-pointer gap-3 rounded-xl border p-3.5 transition", form.delivery_method === v ? "border-gold bg-gold-bg" : "border-line hover:border-gold/50")}>
@@ -142,43 +142,43 @@ export default function CheckoutPage() {
           </Field>
         </form>
 
-        <aside className="h-fit rounded-[20px] bg-ink p-5 text-white lg:sticky lg:top-24">
+        <aside className="h-fit rounded-[20px] bg-sand p-5 lg:sticky lg:top-24">
           {lockError ? (
             <div>
-              <p role="alert" className="text-sm leading-7 text-[#F5B4B4]">{lockError}</p>
+              <p role="alert" className="text-sm leading-7 text-down">{lockError}</p>
               <div className="mt-4 flex gap-2">
-                <button type="button" onClick={doLock} disabled={locking} className="h-11 flex-1 rounded-xl bg-gold text-sm font-bold text-ink disabled:opacity-50">دوباره تلاش کنید</button>
+                <button type="button" onClick={doLock} disabled={locking} className="h-11 flex-1 rounded-xl bg-gold text-sm font-medium text-on-gold disabled:opacity-50">دوباره تلاش کنید</button>
                 <Link href="/cart" className="grid h-11 flex-1 place-items-center rounded-xl border border-edge text-sm">ویرایش سبد</Link>
               </div>
             </div>
           ) : lock && (
             <>
-              <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm", expired ? "bg-down/15 text-[#F5B4B4]" : "bg-gold/10 text-gold-light")} aria-live="polite">
+              <div className={cn("flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm", expired ? "bg-down/10 text-down" : "bg-gold-bg text-gold-text")} aria-live="polite">
                 {expired ? <Clock className="size-4 shrink-0" /> : <LockIcon className="size-4 shrink-0" />}
                 {expired ? "مهلت قیمت تمام شد." : <>قیمت برای شما قفل است: <b className="num mr-auto text-base" dir="ltr">{mm}</b></>}
               </div>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {lock.items.map((i) => (
                   <li key={i.product_id} className="flex justify-between gap-3">
-                    <span className="text-[#CFC7B8]">{i.name} <span className="text-[#8C8476]">× {toFaDigits(i.quantity)}</span></span>
+                    <span className="text-sub">{i.name} <span className="text-sub">× {toFaDigits(i.quantity)}</span></span>
                     <span className="num whitespace-nowrap">{formatPrice(i.line_total)}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex items-baseline justify-between border-t border-[#2E2A24] pt-4">
-                <span className="text-sm text-[#BDB4A4]">مبلغ قابل پرداخت</span>
-                <span className="text-[24px] font-black text-gold-light"><span className="num">{formatPrice(lock.total)}</span> <small className="text-xs font-medium text-[#BDB4A4]">تومان</small></span>
+              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+                <span className="text-sm text-sub">مبلغ قابل پرداخت</span>
+                <span className="text-[24px] font-semibold text-foreground"><span className="num">{formatPrice(lock.total)}</span> <small className="text-xs font-medium text-sub">تومان</small></span>
               </div>
               {expired ? (
-                <button type="button" onClick={doLock} disabled={locking} className="mt-4 flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-gold text-[15px] font-bold text-ink hover:bg-gold-light disabled:opacity-50">
+                <button type="button" onClick={doLock} disabled={locking} className="mt-4 flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-gold text-[15px] font-medium text-on-gold hover:bg-gold-light disabled:opacity-50">
                   <RefreshCw className={cn("size-4", locking && "animate-spin")} /> دریافت قیمت جدید
                 </button>
               ) : (
-                <button type="submit" form="checkout" disabled={sending || locking} className="mt-4 h-[50px] w-full rounded-xl bg-gold text-[15px] font-bold text-ink hover:bg-gold-light disabled:opacity-50">
+                <button type="submit" form="checkout" disabled={sending || locking} className="mt-4 h-[50px] w-full rounded-xl bg-gold text-[15px] font-medium text-on-gold hover:bg-gold-light disabled:opacity-50">
                   {sending ? "در حال اتصال به درگاه…" : "پرداخت آنلاین"}
                 </button>
               )}
-              <p className="mt-3 text-[12px] leading-6 text-[#8C8476]">پرداخت از درگاه امن بانکی انجام می‌شود و سفارش فقط پس از تأیید بانک ثبت قطعی می‌شود.</p>
+              <p className="mt-3 text-[12px] leading-6 text-sub">پرداخت از درگاه امن بانکی انجام می‌شود و سفارش فقط پس از تأیید بانک ثبت قطعی می‌شود.</p>
             </>
           )}
         </aside>
@@ -190,7 +190,7 @@ export default function CheckoutPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="wrap pb-6 pt-8 sm:pt-12">
-      <h1 className="mb-6 text-[26px] font-black">تکمیل خرید</h1>
+      <h1 className="mb-6 text-[26px] font-semibold">تکمیل خرید</h1>
       {children}
     </div>
   )

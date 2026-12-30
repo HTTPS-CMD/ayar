@@ -51,7 +51,7 @@ export function ShopBrowser({ initial }: { initial: Product[] | null }) {
 
   return (
     <>
-      <div className="mb-6 flex flex-col gap-3 rounded-[18px] border border-line bg-card p-3 sm:p-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+      <div className="mb-6 flex flex-col gap-3 rounded-xl border border-line bg-card p-3 sm:p-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2.5">
           <Segmented label="فلز" tone="light" options={METALS} value={filters.metal ?? ""} onChange={(v) => set("metal", v)} />
           <Segmented label="نوع ساخت" tone="chips" options={MAKES} value={filters.make ?? ""} onChange={(v) => set("make", v)} />
