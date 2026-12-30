@@ -1,46 +1,46 @@
+@php($fa = fn ($v) => \App\Shop\Reports\DashboardReport::fa($v))
 <x-filament-widgets::widget>
-    <x-filament::section wire:poll.15s>
-        <x-slot name="heading">قیمت‌های زنده</x-slot>
-        <x-slot name="description">
-            @if ($updatedAt)
-                آخرین محاسبه: {{ \Carbon\Carbon::parse($updatedAt)->format('H:i:s') }}
-                ({{ \Carbon\Carbon::parse($updatedAt)->diffForHumans() }})
-            @else
-                هنوز قیمتی محاسبه نشده. دستور <code>php artisan prices:refresh --force</code> را اجرا کنید.
-            @endif
-        </x-slot>
+    <div class="ay-card" wire:poll.15s style="height:100%">
+        <div class="ay-card-head">
+            <div>
+                <div class="ay-card-title" style="display:flex;align-items:center;gap:.5rem">
+                    <span class="ay-dot ay-live" style="color:{{ $updatedAt ? 'var(--ay-up)' : 'var(--ay-down)' }}"></span>
+                    قیمت‌های زنده
+                </div>
+                <div class="ay-card-sub">
+                    @if ($updatedAt)
+                        آخرین محاسبه {{ \Carbon\Carbon::parse($updatedAt)->locale('fa')->diffForHumans() }} · هر ۱۵ ثانیه تازه می‌شود
+                    @else
+                        هنوز قیمتی محاسبه نشده. دستور <code>php artisan prices:refresh --force</code> را اجرا کنید.
+                    @endif
+                </div>
+            </div>
+            <a href="{{ route('filament.admin.resources.price-overrides.index') }}" wire:navigate class="ay-link">قیمت دستی</a>
+        </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.4rem 1.75rem">
             @foreach ($groups as $key => $name)
                 @continue(! $quotes->has($key))
                 <div>
-                    <div style="font-weight:700;margin-bottom:.5rem">{{ $name }}</div>
-                    <table style="width:100%;font-size:.875rem">
+                    <div class="ay-card-sub" style="font-weight:700;letter-spacing:.04em;margin:.4rem 0 .2rem">{{ $name }}</div>
+                    <div class="ay-list">
                         @foreach ($quotes[$key] as $q)
-                            <tr style="border-top:1px solid rgba(127,127,127,.15)">
-                                <td style="padding:.35rem 0">{{ $q['name'] }}</td>
-                                <td style="padding:.35rem 0;text-align:left;direction:ltr;font-variant-numeric:tabular-nums;font-weight:600">
-                                    {{ number_format($q['price'], $q['decimals']) }}
-                                </td>
-                                <td style="padding:.35rem .5rem;text-align:left;white-space:nowrap">
-                                    @if ($q['origin'] === 'manual')
-                                        <x-filament::badge color="warning" size="sm">دستی</x-filament::badge>
-                                    @elseif ($q['stale'])
-                                        <x-filament::badge color="danger" size="sm">کهنه</x-filament::badge>
-                                    @elseif ($q['origin'] === 'formula')
-                                        <x-filament::badge color="gray" size="sm">فرمول</x-filament::badge>
-                                    @else
-                                        <x-filament::badge color="success" size="sm">منبع</x-filament::badge>
-                                    @endif
-                                    @if ($q['bubble_pct'] !== null)
-                                        <span style="opacity:.6">حباب <bdi dir="ltr">{{ $q['bubble_pct'] > 0 ? '+' : '' }}{{ $q['bubble_pct'] }}%</bdi></span>
-                                    @endif
-                                </td>
-                            </tr>
+                            <div class="ay-row" style="padding-block:.42rem">
+                                <span class="ay-coin {{ str_contains($q['slug'], 'silver') || $q['group'] === 'silver' ? 'ay-silver' : '' }}"></span>
+                                <span class="ay-row-main"><span class="ay-row-title" style="font-weight:500">{{ $q['name'] }}</span></span>
+                                @if ($q['origin'] === 'manual')
+                                    <span class="ay-pill" data-tone="gold">دستی</span>
+                                @elseif ($q['stale'])
+                                    <span class="ay-pill" data-tone="down">کهنه</span>
+                                @elseif ($q['change_pct'] !== null && $q['change_pct'] != 0)
+                                    <span class="ay-pill" data-tone="{{ $q['change_pct'] > 0 ? 'up' : 'down' }}"><bdi dir="ltr">{{ $fa(($q['change_pct'] > 0 ? '+' : '-').abs($q['change_pct'])) }}٪</bdi></span>
+                                @endif
+                                <span class="ay-row-end" dir="ltr">{{ number_format($q['price'], $q['decimals']) }}</span>
+                            </div>
                         @endforeach
-                    </table>
+                    </div>
                 </div>
             @endforeach
         </div>
-    </x-filament::section>
+    </div>
 </x-filament-widgets::widget>

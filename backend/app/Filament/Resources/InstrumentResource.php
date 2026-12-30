@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\InstrumentResource\Pages;
 use App\Models\Instrument;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -27,9 +28,9 @@ class InstrumentResource extends Resource
 
     protected static ?string $pluralModelLabel = 'نمادهای قیمت';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'قیمت';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_PRICING;
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {

@@ -5,10 +5,11 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PriceOverrideResource\Pages;
 use App\Models\Instrument;
 use App\Models\PriceOverride;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -30,9 +31,9 @@ class PriceOverrideResource extends Resource
 
     protected static ?string $pluralModelLabel = 'قیمت‌های دستی';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'قیمت';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_PRICING;
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

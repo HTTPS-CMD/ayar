@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\AuditLogResource\Pages;
 use App\Models\AuditLog;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
@@ -19,13 +20,13 @@ class AuditLogResource extends Resource
 
     protected static ?string $modelLabel = 'تغییر';
 
-    protected static ?string $pluralModelLabel = 'گزارش تغییرات';
+    protected static ?string $pluralModelLabel = 'گزارش فعالیت';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'قیمت';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_SYSTEM;
 
-    protected static ?int $navigationSort = 9;
+    protected static ?int $navigationSort = 2;
 
-    private const SUBJECTS = ['PriceOverride' => 'قیمت دستی', 'PricingSetting' => 'ضریب', 'PriceSource' => 'منبع قیمت', 'Product' => 'محصول', 'Brand' => 'برند', 'Order' => 'سفارش'];
+    private const SUBJECTS = ['PriceOverride' => 'قیمت دستی', 'PricingSetting' => 'ضریب', 'PriceSource' => 'منبع قیمت', 'Product' => 'محصول', 'Brand' => 'برند', 'Order' => 'سفارش', 'SellRequest' => 'فروش به عیار', 'Post' => 'مقاله'];
 
     private const ACTIONS = ['created' => 'ایجاد', 'updated' => 'ویرایش', 'deleted' => 'حذف'];
 

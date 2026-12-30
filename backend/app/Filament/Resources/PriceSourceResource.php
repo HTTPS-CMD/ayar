@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PriceSourceResource\Pages;
 use App\Models\PriceSource;
 use App\Pricing\PriceService;
+use App\Providers\Filament\AdminPanelProvider;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -28,9 +29,9 @@ class PriceSourceResource extends Resource
 
     protected static ?string $pluralModelLabel = 'منابع قیمت';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'قیمت';
+    protected static string|\UnitEnum|null $navigationGroup = AdminPanelProvider::GROUP_PRICING;
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {
@@ -62,7 +63,9 @@ class PriceSourceResource extends Resource
                         $r->last_success_at === null => 'هنوز اجرا نشده',
                         default => 'سالم',
                     })
-                    ->color(fn (string $state) => match ($state) { 'سالم' => 'success', 'خطا' => 'danger', default => 'gray' }),
+                    ->color(fn (string $state) => match ($state) {
+                        'سالم' => 'success', 'خطا' => 'danger', default => 'gray'
+                    }),
                 TextColumn::make('last_success_at')->label('آخرین موفقیت')->since()->placeholder('—'),
                 TextColumn::make('last_error')->label('آخرین خطا')->limit(50)->tooltip(fn (PriceSource $r) => $r->last_error)->placeholder('—'),
             ])
