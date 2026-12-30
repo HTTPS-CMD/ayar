@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/ayar-cover.svg" alt="Ayar: live gold and silver prices, and a shop" width="100%">
+  <img src="docs/assets/ayar-banner.png" alt="Ayar: live gold and silver prices, and a shop" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/assets/ayar-logo.svg" alt="AYAR logo" width="260">
+  <img src="docs/assets/ayar-logo.png" alt="AYAR logo" width="260">
 </p>
 
 <h1 align="center">Ayar (عیار)</h1>
